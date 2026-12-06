@@ -1,0 +1,17 @@
+<main>
+  <header><span class="marque" aria-hidden="true">◧</span> Brasserie de Lomé</header>
+  <section aria-labelledby="titre">
+    <h1 id="titre">Calculer le prix des bouteilles</h1>
+    <div class="billet">
+      <div class="ligne"><span>Prix de la bouteille</span><strong>{{ format.format(prixUnitaire) }} FCFA</strong></div>
+      <label for="quantite">Nombre de bouteilles</label>
+      <input id="quantite" type="number" min="1" max="999" step="1" #saisie [value]="quantite"
+        (input)="quantite = saisie.valueAsNumber" [attr.aria-invalid]="!valide"
+        [attr.aria-describedby]="valide ? null : 'erreur'">
+      @if (!valide) { <p id="erreur" role="alert">Entre un nombre entier de 1 à 999.</p> }
+      <div class="total"><span>Total à payer</span>
+        <output for="quantite" aria-live="polite">{{ valide ? format.format(total) + ' FCFA' : '—' }}</output>
+      </div>
+    </div>
+  </section>
+</main>
